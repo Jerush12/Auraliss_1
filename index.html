@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Core Life Foods – Plant HMI</title>
+<meta name="claude:search" content="Mobile HMI-style plant control app for an industrial automation company. Live P&ID process flow with equipment symbols, ISA instrument tags, animated pipes, alarm banner with acknowledge, PLC and OPC UA status, faceplates, MCC feeder list, trends. Glass UI over a circuit-trace blueprint background, light, dark and system themes.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--tx:#000A14;--mu:#617080;--gl:rgba(255,255,255,.62);--ed:rgba(255,255,255,.95);--sh:0 10px 28px rgba(0,10,20,.08);--ch:rgba(0,10,20,.06);--ind:#fff;--tq:#2CDDCB;--tt:#0b9a8c;--or:#F57A00;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000A14;--tx:#EEF3F6;--mu:#8997a5;--gl:rgba(255,255,255,.07);--ed:rgba(255,255,255,.15);--sh:0 10px 28px rgba(0,0,0,.45);--ch:rgba(255,255,255,.08);--ind:rgba(255,255,255,.14);--tt:#2CDDCB;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000A14;--tx:#EEF3F6;--mu:#8997a5;--gl:rgba(255,255,255,.07);--ed:rgba(255,255,255,.15);--sh:0 10px 28px rgba(0,0,0,.45);--ch:rgba(255,255,255,.08);--ind:rgba(255,255,255,.14);--tt:#2CDDCB;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;justify-content:center;align-items:center;overflow:hidden;transition:background .5s}
+button{font-family:inherit;cursor:pointer;color:inherit}b{font-weight:600}small{color:var(--mu);font-size:.58em;font-weight:500}.mono,.tag{font-family:var(--mono)}
+#ph{position:relative;width:100%;height:100%;max-width:430px;overflow:hidden;isolation:isolate;--live:1;--ang:70}#ph.ns{--live:0;--ang:0}
+@media(min-width:520px){#ph{height:min(880px,96%);border-radius:46px;box-shadow:0 0 0 9px #0b0f14,0 30px 80px rgba(0,10,20,.35)}}
+.bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,rgba(44,221,203,.1),transparent 40%,rgba(245,122,0,.08))}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--ch) 1px,transparent 1px),linear-gradient(90deg,var(--ch) 1px,transparent 1px);background-size:28px 28px}
+.tr{position:absolute;inset:0;width:100%;height:100%;translate:0 calc(var(--sy,0)*-.08px)}.tr path{fill:none;stroke-width:1.6}.tb{stroke:var(--ch);stroke-width:2!important}
+.pk{stroke-width:2.6!important;stroke-linecap:round;stroke-dasharray:5 95;animation:pk 7s linear infinite}
+@keyframes pk{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes fw{to{background-position:0 16px}}@keyframes sp{to{transform:rotate(360deg)}}@keyframes fp{50%{transform:scaleX(.15)}}@keyframes sh{to{left:130%}}@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes pl{50%{opacity:.35}}@keyframes ndl{from{transform:rotate(0)}}@keyframes wv{to{stroke-dashoffset:-48}}
+.g{position:relative;background:var(--gl);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--ed);border-radius:18px;box-shadow:var(--sh),inset 0 1px 0 var(--ed)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hide{opacity:0;visibility:hidden;pointer-events:none}
+#lg,#app{position:absolute;inset:0;transition:opacity .7s,transform .7s,filter .7s,visibility .7s}
+#lg{display:flex;flex-direction:column;justify-content:center;padding:28px}#lg.out{opacity:0;transform:scale(1.05);filter:blur(12px);visibility:hidden;pointer-events:none}
+#app{display:flex;flex-direction:column}#app.hide{transform:scale(.96)}
+.lgl{width:64px;height:64px}.eyebrow{font:600 12px var(--mono);color:var(--or);letter-spacing:.12em;margin:18px 0 6px}#lg h2{font-size:38px;line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}#lg .mu{margin-bottom:22px}
+.fi{display:flex;align-items:center;gap:12px;padding:14px 12px;border:1.5px solid var(--ch);background:var(--gl);border-radius:14px;color:var(--mu);transition:.3s;margin-bottom:12px}.fi:focus-within{border-color:var(--or);color:var(--or);box-shadow:0 0 0 4px rgba(245,122,0,.14)}
+.fi input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:17px;font-family:inherit;color:var(--tx)}.fi button{background:none;border:0;padding:0;color:var(--mu)}
+.pb{position:relative;overflow:hidden;width:100%;margin-top:6px;padding:17px;border:0;border-radius:14px;color:#fff;font-size:17px;font-weight:600;background:linear-gradient(180deg,#ffa04d,#F57A00 55%,#df5f00);box-shadow:0 12px 30px rgba(245,122,0,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.pb::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:sh 3.2s infinite}
+.shake{animation:sk .4s}.chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font:500 11.5px var(--mono);color:var(--mu)}.chk span{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--ch)}.from{margin-top:22px;font-size:11px;letter-spacing:.3em;color:var(--mu)}.from b{display:block;color:var(--tx);font-size:15px}.tsl{position:absolute;top:18px;right:18px;width:140px}
+.ld{width:8px;height:8px;border-radius:50%;background:var(--or);display:inline-block;flex:none}#ph:not(.ns) .ld{background:var(--tq);box-shadow:0 0 8px var(--tq)}
+#bar{display:flex;align-items:center;gap:10px;padding:12px 16px 6px}#bar .lo{width:42px;height:42px;padding:7px;border-radius:14px}#bar b{font-size:17px;letter-spacing:.02em}.sub{display:flex;align-items:center;gap:6px;font:500 11.5px var(--mono);color:var(--mu)}#clk{margin-left:auto;font:600 14px var(--mono)}
+.alm{display:flex;align-items:center;gap:10px;margin:4px 16px 6px;padding:11px 14px;width:calc(100% - 32px);text-align:left;font-size:14px;font-weight:600;color:var(--or);background:rgba(245,122,0,.12);border-color:rgba(245,122,0,.4)}.alm span{flex:1}.alm b{font:600 12px var(--mono);padding:4px 8px;border-radius:8px;background:var(--or);color:#fff}
+#ph.ns .alm{color:#e5484d;background:rgba(229,72,77,.12);border-color:rgba(229,72,77,.4)}#ph.ns .alm b{background:#e5484d}.alm svg{animation:pl 1.6s infinite}
+.seg{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);padding:4px;border-radius:16px;--i:0}
+.seg::after{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n));transform:translateX(calc(var(--i)*100%));border-radius:12px;background:var(--ind);box-shadow:0 4px 14px rgba(0,10,20,.1);transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
+.seg button{position:relative;z-index:1;background:none;border:0;padding:11px 4px;font-size:14px;font-weight:600;color:var(--mu);transition:color .3s;display:flex;justify-content:center;align-items:center;gap:6px}.seg button.on{color:var(--or)}
+#vw{flex:1;position:relative;min-height:0}
+.view{position:absolute;inset:0;overflow:auto;padding:6px 16px 120px;opacity:0;transform:translateX(44px) scale(.97);filter:blur(10px);pointer-events:none;transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1),filter .45s;scrollbar-width:none}.view::-webkit-scrollbar{display:none}.view.l{transform:translateX(-44px) scale(.97)}.view.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.r{opacity:var(--p,1);transform:translateY(calc((1 - var(--p,1))*34px)) scale(calc(.95 + .05*var(--p,1)))}
+.lb{font-size:12.5px;color:var(--mu);font-weight:500}.vl{font:600 22px var(--mono)}.or{color:var(--or)}.tq{color:var(--tt)}.mu{color:var(--mu);font-size:14px}.c{padding:16px;margin-bottom:14px}
+.chip{display:inline-flex;gap:4px;align-items:center;font:600 12px var(--mono);padding:6px 10px;border-radius:10px;background:var(--ch);color:var(--mu);white-space:nowrap}.chip.ok{background:rgba(44,221,203,.18);color:var(--tt)}
+.tag{font-size:11.5px;font-weight:600;padding:3px 7px;border-radius:6px;background:rgba(245,122,0,.13);color:var(--or);letter-spacing:.04em}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sec b{font:600 13px var(--mono);letter-spacing:.1em;color:var(--mu)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0}.kp>div{padding:14px 10px;text-align:center}.kp>div+div{border-left:1px solid var(--ch)}.kp .vl{margin-top:3px;font-size:24px}
+.pvb{height:10px;border-radius:6px;background:var(--ch);position:relative;margin:10px 0 4px}.pvb i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,var(--tq),var(--or));width:calc(var(--live)*62%);transition:width 1s}.pvb u{position:absolute;top:-4px;bottom:-4px;left:72%;width:3px;background:var(--tx);border-radius:2px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.qa button{padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;font-weight:600}.qa svg{color:var(--or)}
+.fd{text-align:center;width:120px;font:600 11px var(--mono);color:var(--mu);letter-spacing:.08em;padding:4px 0}
+.eqr{position:relative;display:flex;align-items:center;gap:6px;width:100%;min-height:150px;padding:0;border:0;background:none;text-align:left}
+.pipe{position:absolute;left:56px;width:8px;top:0;bottom:0;border:2px solid var(--mu);border-top:0;border-bottom:0;background:repeating-linear-gradient(180deg,var(--tq) 0 8px,transparent 8px 16px);background-size:100% 16px;animation:fw .7s linear infinite;animation-play-state:paused;opacity:.45}
+#ph:not(.ns) .eqr.on .pipe{animation-play-state:running;opacity:1}
+.sy{position:relative;width:120px;flex:none}.sy svg{display:block;width:120px;height:120px;fill:var(--bg);stroke:var(--mu);stroke-width:2.2;stroke-linejoin:round;transition:stroke .7s}.eqr.on .sy svg{stroke:var(--or)}
+.sy text{fill:var(--tx);stroke:none;font:600 9px var(--mono);text-anchor:middle}.sy .mm{font-size:20px}.bb circle{fill:var(--bg)}
+.lv{fill:var(--tq);stroke:none;opacity:.55;transform-origin:60px 106px;transform:scaleY(calc(.12 + var(--live)*var(--l)));transition:transform 1.2s}
+.sw1,.spn,.flp{transform-box:fill-box;transform-origin:center}#ph:not(.ns) .on .spn{animation:sp 2.2s linear infinite}#ph:not(.ns) .on .flp{animation:fp 1.4s ease-in-out infinite}.on .vf{fill:var(--or)}
+.inf{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column;gap:3px;align-items:flex-start}.inf .nm{font-size:16.5px;line-height:1.2}.pvt{font:600 34px/1.1 var(--mono);color:var(--or)}.pvt small{font-size:14px;margin-left:3px}
+.led{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mu);font-weight:500}.led::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--or)}#ph:not(.ns) .led::before{background:var(--tq);box-shadow:0 0 8px var(--tq)}
+#fk{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;background:rgba(0,10,20,.86);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:6px;box-shadow:0 16px 40px rgba(0,10,20,.4);color:#fff}
+#fk.seg::after{background:rgba(255,255,255,.1);border-radius:17px;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/var(--n));box-shadow:0 0 18px rgba(245,122,0,.3)}
+#fk button{flex-direction:column;gap:2px;font-size:11.5px;padding:7px 0 8px;color:rgba(255,255,255,.6)}#fk button.on{color:var(--or)}#fk em{font:600 10px var(--mono);font-style:normal;opacity:.7}
+.ls{margin-top:6px}.ln{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--ch);font-size:15px}.ln>span:first-child{color:var(--mu)}.ln b{font:600 18px var(--mono)}.ln:last-child{border:0}
+.gz{width:100%;display:block}.gz text{font:600 7.5px var(--mono);fill:var(--mu);text-anchor:middle}.nd{transform-origin:100px 100px;transform:rotate(calc(var(--ang)*1deg));animation:ndl 1.3s cubic-bezier(.2,.8,.2,1);fill:var(--tx)}
+.bars{display:flex;gap:6px;text-align:center;font:500 10.5px var(--mono);color:var(--mu);margin-top:10px}.bars>div{flex:1}.bw{height:60px;display:flex;align-items:flex-end}.bw i{display:block;width:100%;border-radius:6px;background:linear-gradient(180deg,var(--or),var(--tq));height:calc(var(--live)*var(--h)*1% + 8%)}
+.ch{position:relative;height:130px;border-radius:14px;background:var(--ch);display:grid;place-items:center;touch-action:pan-y;overflow:hidden;margin-top:10px}.ch svg{position:absolute;inset:0;width:100%;height:100%}
+.wt{font-size:14px;color:var(--mu);text-align:center;padding:0 16px;position:relative}.cu{stroke:var(--tq);stroke-width:1.5;opacity:0;vector-effect:non-scaling-stroke}.rd{position:absolute;right:10px;top:8px;font:600 13px var(--mono);color:var(--or)}
+.ink{background:linear-gradient(160deg,#00182a,#000A14);color:#fff;border-color:rgba(255,255,255,.12)}.ink .lb,.ink .mu,.ink small,.ink .ln>span:first-child{color:rgba(255,255,255,.65)}.ink .gz text{fill:rgba(255,255,255,.65)}.ink .ch{background:rgba(255,255,255,.08)}.ink .chip{background:rgba(255,255,255,.12);color:#fff}.ink .ln{border-color:rgba(255,255,255,.1)}
+.eq{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--ch)}.eq:last-child{border:0}.eq b{font-size:16px}
+.ut{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:16px;margin-bottom:10px}.ut>div{flex:1}.ut .vl{font-size:26px;margin-top:2px}.ut svg:last-child{color:var(--mu)}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.k{padding:13px;border-radius:14px;background:var(--ch)}
+#sh{position:absolute;inset:0;z-index:40;visibility:hidden;transition:visibility .5s}#sh.on{visibility:visible}.bd{position:absolute;inset:0;background:rgba(0,10,20,.5);opacity:0;transition:.45s}.on .bd{opacity:1}
+#sd{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px 34px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(34px);-webkit-backdrop-filter:blur(34px);border-top:1px solid var(--ed);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.9,.2,1)}.on #sd{transform:none}
+.hd2{width:44px;height:5px;border-radius:5px;background:var(--ch);margin:0 auto 12px}.shh{display:flex;justify-content:space-between;align-items:center;gap:10px}.shh b{font-size:21px;line-height:1.2}.ib{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
+.fp{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:14px}.fp .md{width:150px}.fp .pvt{font-size:46px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-top:12px}.cg span{position:relative;padding:11px 0;border-radius:10px;font:600 14px var(--mono)}.cg .td{background:var(--or);color:#fff}.cg u{position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--tq)}
+.sl{display:flex;align-items:center;gap:14px;padding:12px 2px;border:0;background:none;width:100%;text-align:left;border-bottom:1px solid var(--ch)}.sl:last-child{border:0}.sl>span:first-child{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}.sl b{display:block;font-size:16.5px}.sl>svg:last-child{margin-left:auto;color:var(--mu);width:16px}
+.sw{width:52px;height:32px;border-radius:20px;border:0;background:var(--ch);position:relative;margin-left:auto;transition:.3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--ind);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.3s}.sw.on{background:var(--or)}.sw.on::after{transform:translateX(20px);background:#fff}
+.lk{text-align:center;padding:36px 22px;margin-top:50px}.lk span.ic{width:76px;height:76px;border-radius:20px;background:rgba(245,122,0,.14);color:var(--or);display:grid;place-items:center;margin:0 auto 14px}.lk svg{width:32px;height:32px}.lk .t{font-size:22px;font-weight:600;margin:6px 0}.lk .chip{margin:4px 2px}
+#toast{position:absolute;left:50%;bottom:104px;translate:-50% 20px;opacity:0;z-index:60;padding:12px 18px;font-size:14.5px;font-weight:500;border-radius:14px;transition:.4s;white-space:nowrap;pointer-events:none}#toast.show{opacity:1;translate:-50% 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2CDDCB"/><stop offset="1" stop-color="#F57A00"/></linearGradient>
+<clipPath id="ctk"><path d="M30 28h60v64a12 12 0 01-12 12H42a12 12 0 01-12-12z"/></clipPath>
+<symbol id="lo" viewBox="0 0 100 100"><path d="M50 8 94 92H70L50 52 30 92H6Z" fill="url(#gr)"/><circle cx="50" cy="74" r="7" fill="#000A14"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 11l8-4M8 13l8 4"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 019 3a8 8 0 1011 11z"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-fac" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V6h6v15z"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-wr" viewBox="0 0 24 24"><path d="M14 6a4 4 0 005 5l-9 9a2.5 2.5 0 01-4-4l9-9a4 4 0 003-1z"/></symbol>
+</defs></svg>
+<div id="ph">
+<div class="bg"><div class="grid"></div><svg class="tr" id="tr" viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice"></svg></div>
+<section id="lg"><div class="tsl" id="tsl"></div><svg class="lgl"><use href="#lo"/></svg><div class="eyebrow">AURALISS · CORE LIFE FOODS</div><h2>Operator<br>sign-in</h2><div class="mu">Plant monitoring over OPC UA.</div>
+<label class="fi"><svg class="i"><use href="#i-user"/></svg><input id="un" placeholder="Username" autocomplete="off"></label>
+<label class="fi"><svg class="i"><use href="#i-lock"/></svg><input id="pwd" type="password" placeholder="Password"><button data-a="eye" aria-label="Show password"><svg class="i"><use href="#i-eye"/></svg></button></label>
+<button class="pb" data-a="in">Sign in</button>
+<div class="chk"><span><i class="ld"></i>PLC-01 online</span><span><i class="ld"></i>OPC UA 12 ms</span><span><i class="ld"></i>Historian ok</span></div><div class="from">FROM<b>AURALISS</b></div></section>
+<main id="app" class="hide">
+<header id="bar"><svg class="lo g"><use href="#lo"/></svg><div><b>CORE LIFE FOODS</b><div class="sub"><i class="ld"></i>PLC-01 · OPC UA · <span data-n="ms">--</span> ms</div></div><span id="clk">--:--:--</span></header>
+<button class="alm g" data-a="alm"><svg class="i"><use href="#i-bell"/></svg><span data-t="1 ACTIVE ALARM · PT-301 vacuum drift" data-ns="COMM FAIL · PLC-01 no signal">COMM FAIL · PLC-01 no signal</span><b>ACK</b></button>
+<div id="vw"><div class="view" id="v0"></div><div class="view" id="v1"></div><div class="view" id="v2"></div><div class="view" id="v3"></div></div>
+<nav id="fk" class="seg" style="--n:4"></nav></main>
+<div id="sh"><div class="bd" data-a="x"></div><div id="sd"></div></div><div id="toast" class="g"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],R=document.documentElement,ph=$('#ph'),cl=x=>Math.max(0,Math.min(1,x));
+const ic=n=>`<svg class=i><use href="#i-${n}"/></svg>`;
+let live=true,cur=0,sg=0,th='system',user='lokmangal01';const TH=['light','dark','system'];
+const N={clarT:[78,2,1],tankKg:[1840,40,0],tankCap:[61.3,1,1],hold:[1.84,.04,2],tankT:[64,1,1],vessel:[585,6,0],vcT:[71,1.5,1],pmVac:[590,5,0],amp:[42,2,1],vacSP:[600,0,0],tp:[29,.2,1],bat:[14,0,0,'0'],bt:[500,0,0],tgt20:[20,0,1],cyc:[64,1,0],rem:[18,1,0],draw:[57,3,1],rpm:[1480,15,0],tgt:[1500,0,0],hwt:[72,1,0],hwtT:[85,1,1],invT:[68,1,1],cwi:[28,.5,1],cwo:[34,.5,1],stT:[40,.5,1],h1:[6.2,.1,1],h2:[6,.1,1],vh:[598,4,0],cl:[78,1,1],pt:[64,1,1],vcc:[71,1,1],dm:[42,2,0],a4:[4,0,0,'0'],run:[5,0,0,'0'],ms:[12,4,0],bd0:[1850,0,0,'0'],bd1:[1920,0,0,'0'],bd2:[1760,0,0,'0'],bd3:[1980,0,0,'0'],bd4:[1890,0,0,'0'],bd5:[1940,0,0,'0'],bd6:[1820,0,0,'0']};
+const kv=(l,k,u,c='')=>`<div class=k><div class=lb>${l}</div><div class="vl ${c}"><b data-n=${k}>--</b><small> ${u}</small></div></div>`;
+const lr=r=>r.length==4?`<div class=ln><span>${r[0]}</span><span class="${r[3]}"><b data-n=${r[1]}>--</b> <small>${r[2]}</small></span></div>`:`<div class=ln><span>${r[0]}</span><b class="${r[2]}" style="font-family:inherit;font-size:16px" data-t="${r[1]}">No signal</b></div>`;
+const ST={b:[['Flotation Clarifier','clarT','°C',[['Clarifier VFD','Running','or'],['Scraper status','Active','tq'],['Clarifier temp','clarT','°C','or']],'tk','TT-101',.5],
+['Purity Balanced Tank','tankCap','%',[['Capacity','tankCap','%','tq'],['Holdup mass','hold','MT',''],['Temperature','tankT','°C','or'],['Tank status','Normal','tq']],'tk','LT-201',.62],
+['VC & Open Pan','vessel','mmHg',[['Vessel / 600 tgt','vessel','mmHg','tq'],['VC temperature','vcT','°C','or'],['Open pan VFD','Running','tq'],['Agitator','Running','or'],['Batch target','bt','kg','tq']],'vs','PT-301'],
+['Powder Maker','cyc','%',[['PM drive','Running','tq'],['PM vacuum','pmVac','mmHg','tq'],['Vacuum pump','Running','tq'],['Motor current','amp','A','or'],['Vacuum setpoint','vacSP','mmHg','']],'mt','MS-401','pm']],
+l:[['Screw Auger','amp','A',[['Auger motor','amp','A','or'],['Run status','Running','tq'],['Trip / fault','Normal','tq']],'mt','MS-501'],
+['DMRO & Steam Control','dm','%',[['DMRO valve open','dm','%','tq'],['Steam control SP','h1','kg/cm²','or']],'vl','FV-601'],
+['HWT & Inversion Tank','hwt','%',[['HWT level','hwt','%','tq'],['HWT temp','hwtT','°C','or'],['Inversion temp','invT','°C','or']],'tk','LT-701',.66],
+['Cooling Water & Storage','cwi','°C',[['CW inlet temp','cwi','°C','tq'],['CW outlet temp','cwo','°C','or'],['Storage temp','stT','°C','tq']],'tk','TT-801',.45]]};
+const UT=[['Steam headers · PRDS','h1','kg/cm²',[['PRDS header 01','h1','kg/cm²','or'],['PRDS header 02','h2','kg/cm²','tq']],'st','Overall steam header trend (H1 & H2 avg)','Waiting for PRDS 01 / 02 steam header telemetry...'],
+['Vacuum header & chambers','vh','mmHg',[['Vacuum header','vh','mmHg','tq'],['VC / 600 tgt','vessel','mmHg','or'],['PM vacuum','pmVac','mmHg','tq']],'vc','Overall vacuum trend (avg)','Waiting for vacuum chamber telemetry...'],
+['Process temperatures','cl','°C',[['Clarifier','cl','°C','tq'],['Pty balanced tank','pt','°C','or'],['Vacuum conc.','vcc','°C','or']],'tm','Overall temperature trend (avg)','Waiting for process temperature telemetry...']];
+const EQ=[['Flotation Clarifier VFD','VFD-101','Auto / Run'],['Pty Balanced Tank Pump','P-201','Auto / Run'],['Open Pan Agitator','AG-301','Man / Run'],['Vacuum Pump','VP-302','Auto / Run'],['Powder Maker Drive','MS-401','Auto / Run'],['Screw Auger Motor (Liquid Sugar)','MS-501','Auto / Stop']];
+const ch=(k,w,u)=>`<div class=ch data-g=${k} data-w="${w}" data-u="${u}"></div>`;
+const seg=(cls,items,act,i=0)=>`<div class="seg ${cls}" style="--n:${items.length};--i:${i}">${items.map((x,j)=>`<button data-a=${act} data-v=${j} class="${j==i?'on':''}">${x}</button>`).join('')}</div>`;
+const pick=b=>{const s=b.parentElement;s.style.setProperty('--i',b.dataset.v);[...s.children].forEach(x=>x.classList.toggle('on',x==b))};
+const tsw=(c,l)=>seg('ts '+c,[ic('sun')+(l?'Light':''),ic('moon')+(l?'Dark':''),ic('auto')+(l?'System':'')],'th',2);
+function gauge(){let t='';for(let i=0;i<=10;i++){const a=(-90+i*18)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),e=i%5?71:74;t+=`<path d="M${100+c*66} ${100+s*66}L${100+c*e} ${100+s*e}" stroke="var(--mu)" stroke-width="1" opacity=".6"/>`}
+return `<svg class=gz viewBox="0 0 200 112"><path d="M20 100A80 80 0 0 1 180 100" fill=none stroke="var(--ch)" stroke-width=12 stroke-linecap=round />${t}<text x=34 y=60>MIX</text><text x=60 y=33>CRYST</text><text x=100 y=15>POWDER</text><text x=142 y=33>VAC BRK</text><text x=168 y=60>DROP</text><g class=nd><path d="M100 98 34 99.2V100.8L100 102z"/><circle cx=100 cy=100 r=6 fill="var(--bg)" stroke="var(--tx)" stroke-width=2 /></g></svg>`}
+const bars=[88,92,80,95,90,93,86].map((h,i)=>`<div><div class=lb><b data-n=bd${i}>--</b></div><div class=bw><i style="--h:${h}"></i></div><div data-t="0${6+i}:10" data-ns="--">--</div></div>`).join('');
+const SY={tk:l=>`<g clip-path=url(#ctk)><rect class=lv x=28 y=30 width=64 height=78 style="--l:${l}"/></g><path d="M30 28h60v64a12 12 0 01-12 12H42a12 12 0 01-12-12z"/>`,
+vs:()=>`<path d="M34 42a26 26 0 0152 0v44a10 10 0 01-10 10H44a10 10 0 01-10-10z"/><path d="M60 20v58M60 20h24"/><g class=flp><path d="M44 80h32M48 68h24" /></g>`,
+mt:()=>`<circle cx=60 cy=60 r=28 /><circle class=spn cx=60 cy=60 r=19 stroke-dasharray="7 6"/><text class=mm x=60 y=67>M</text><path d="M44 94h32"/>`,
+vl:()=>`<path class=vf d="M38 36h44L60 60zM38 84h44L60 60z"/><path d="M60 60h30"/><rect x=88 y=46 width=18 height=28 rx=5 />`};
+const sym=(s)=>{const [a,b]=s[5].split('-');return `<svg viewBox="0 0 120 120">${SY[s[4]](s[6])}<g class=bb><circle cx=98 cy=20 r=15 /><path d="M83 20h30"/><text x=98 y=18>${a}</text><text x=98 y=30>${b}</text></g></svg>`};
+const eqr=(id,i)=>{const s=ST[id][i];return `<button class="eqr r" data-a=st data-v=${i}><i class=pipe></i><span class=sy>${sym(s)}</span><div class="inf g"><span class=tag>${s[5]}</span><b class=nm>${s[0]}</b><div class=pvt><b data-n=${s[1]}>--</b><small>${s[2]}</small></div><span class=led data-t=Running data-ns="No signal">No signal</span></div></button>`};
+function renderP(){const id=sg?'l':'b';$('#pf').innerHTML=ST[id].map((_,i)=>eqr(id,i)).join('');$('#end').textContent=sg?'▼ TO STORAGE':'▼ TO PACKING';tick();requestAnimationFrame(()=>sc())}
+$('#v0').innerHTML=seg('g',['L1 · Brown sugar','L2 · Liquid sugar'],'sugar')+`<div class="kp g r"><div><div class=lb>Throughput</div><div class="vl or"><b data-n=tp>--</b><small> T</small></div></div><div><div class=lb>Cycle</div><div class="vl tq"><b data-n=cyc>--</b><small> %</small></div></div><div><div class=lb>Remaining</div><div class=vl><b data-n=rem>--</b><small> min</small></div></div></div>
+<div class=qa>${[['log','Batch log'],['trend','Trends'],['cal','Calendar']].map((x,i)=>`<button class="g r" data-a=qa data-v=${i}>${ic(x[0])}${x[1]}</button>`).join('')}</div>
+<div class=sec><b>PROCESS FLOW</b><span class=chip><span data-n=a4>0</span>/4 ACTIVE</span></div><div class=fd>▼ FEED IN</div><div id=pf></div><div class=fd id=end>▼ TO PACKING</div>`;
+$('#v1').innerHTML=`<div class="c g r ink" style="margin-top:6px"><div class=sec style="margin:0 0 4px"><b style="color:inherit">MOTOR CONTROL CENTER</b><span class=chip><b data-n=run>0</b> / 6 RUNNING</span></div><svg class=gz viewBox="0 0 200 118"><path d="M20 100A80 80 0 0 1 180 100" fill=none stroke="rgba(255,255,255,.12)" stroke-width=12 stroke-linecap=round /><path d="M20 100A80 80 0 0 1 180 100" fill=none stroke="url(#gr)" stroke-width=12 stroke-linecap=round stroke-dasharray=251.3 style="stroke-dashoffset:calc(251.3*(1 - var(--live)*.57));transition:stroke-dashoffset 1.2s"/><text x=100 y=90 style="font-size:26px;fill:#fff;font-weight:600"><tspan data-n=draw>--</tspan> A</text><text x=20 y=116>0 A</text><text x=100 y=116>50 A</text><text x=180 y=116>100 A</text></svg><div class=ls>${[['Current draw','draw','A','or'],['Powder maker speed','rpm','RPM','tq'],['Target speed','tgt','RPM','tq']].map(lr).join('')}</div><div class=lb style="margin-top:12px">Electrical load trend — touch the graph</div>${ch('ld','Waiting for PMM motor current telemetry...','A')}</div>
+<div class=sec><b>FEEDERS</b></div><div class="c g r">${EQ.map((e,i)=>`<div class=eq><div><b>${e[0]}</b><div class=mu><span class=tag>${e[1]}</span> <span data-t="${e[2]}">No signal</span></div></div><span class=chip data-t="${i<5?'Running':'Standby'}">No signal</span></div>`).join('')}</div>
+<div class=sec><b>UTILITIES</b><span class=mu>Tap for trend</span></div>${UT.map((u,i)=>`<button class="ut g r" data-a=ut data-v=${i}><div><div class=lb>${u[0]}</div><div class="vl or"><b data-n=${u[1]}>--</b><small> ${u[2]}</small></div></div>${ic('chev')}</button>`).join('')}`;
+$('#v2').innerHTML=`<div class="lk g r"><span class=ic>${ic('lock')}</span><div class=lb>Maintenance</div><div class=t>Under process</div><div class=mu>This module is locked while maintenance features are being prepared.</div><div style="margin-top:12px"><span class=chip>Work orders</span><span class=chip>PM schedule</span><span class=chip>Spares</span></div></div>`;
+$('#fk').innerHTML=[['fac','Production','F1'],['zap','Energy','F2'],['wr','Maintenance','F3'],['gear','Settings','F4']].map((x,i)=>`<button data-a=tab data-v=${i} class="${i?'':'on'}"><em>${x[2]}</em>${ic(x[0])}${x[1]}</button>`).join('');
+$('#tsl').innerHTML=tsw('g',0);
+const sit=(c,i,t,s,m)=>`<button class=sl data-a=toast data-m="${m}"><span style="background:${c}">${ic(i)}</span><div><b>${t}</b><div class=mu>${s}</div></div>${ic('chev')}</button>`;
+$('#v3').innerHTML=`<div class="c g r" style="display:flex;align-items:center;gap:14px;margin-top:6px"><div style="width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#ffa04d,#F57A00);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:600" id=av>L</div><div><b style="font-size:19px" id=un2>${user}</b><div><span class="chip ok">Plant Director</span></div></div><button class="ib g" style="margin-left:auto;color:#e5484d" data-a=out aria-label="Log out">${ic('out')}</button></div>
+<div class="c g r"><div class=lb style="margin-bottom:8px">Appearance</div>${tsw('',1)}<div class=sl style="margin-top:8px;cursor:default"><div><b>Demo telemetry</b><div class=mu>Off shows the no-signal state</div></div><button class="sw on" data-a=lv aria-label="Toggle demo telemetry"></button></div></div>
+<div class="c g r"><div class=lb>Controller link</div><div class=ls>${lr(['PLC-01','Online','tq'])+lr(['Protocol','OPC UA','']) }<div class=ln><span>Latency</span><b><span data-n=ms>--</span> ms</b></div></div></div>
+<div class="c g r">${sit('rgba(44,221,203,.18)','share','Share App APK','Send the installable Android APK to another phone','Share sheet opens here')+sit('rgba(245,122,0,.16)','dl','Check for In-App Updates','Verify latest version from Plant Cloud','You’re on the latest build')+sit('rgba(0,10,20,.07)','chat','Send Feedback','Report an issue or suggest improvements to Admin','Feedback form opens here')+sit('rgba(229,72,77,.13)','trash','Clear Cache & Reset','Clears cached session tokens and restores defaults','Cache cleared')}</div>
+<div class="c g r"><div class=lb>Application</div><div class=eq style="margin-top:6px"><span class=mu>App name</span><b>Core Life Foods</b></div><div class=eq><span class=mu>Version</span><span class=chip style="color:var(--tx)">1.0.28 (Build 38)</span></div></div>`;
+const shh=t=>`<div class=hd2></div><div class=shh><b>${t}</b><button class="ib g" data-a=x aria-label=Close>${ic('x')}</button></div>`;
+const LOG=[['B-2041','06:12','1,850 kg'],['B-2040','05:48','1,920 kg'],['B-2039','05:21','1,760 kg'],['B-2038','04:55','1,980 kg']];
+function openSh(h){$('#sd').innerHTML=h;$('#sd').scrollTop=0;$('#sh').classList.add('on');tick();draw()}
+function sheet(k,v){let h='';const id=sg?'l':'b';
+if(k=='st'){const s=ST[id][v];h=shh(`<span class=tag>${s[5]}</span><br>${s[0]}`)+`<div class=fp><div><div class=lb>Process value</div><div class=pvt><b data-n=${s[1]}>--</b><small>${s[2]}</small></div></div><div class=md>${seg('g',['Auto','Man'],'mode')}</div></div><div class=pvb><i></i><u></u></div><div class=lb>PV bar · black marker = setpoint</div>`;
+if(s[7]=='pm')h+=gauge()+`<div style="text-align:center"><b style="font-size:24px" data-t=Crystallizing data-ns=Idle>Idle</b><div class=lb>Powder maker stage</div></div>`;h+=`<div class=ls>${s[3].map(lr).join('')}</div>`;if(s[7]=='pm')h+=`<div class=lb style="margin-top:16px">Batch drop history · last 7 · cap 2000 kg</div><div class=bars>${bars}</div>`}
+if(k=='ut'){const u=UT[v];h=shh(u[0])+`<div class=kg>${u[3].map(r=>kv(...r)).join('')}</div><div class=lb style="margin-top:16px">${u[5]}</div>`+ch(u[4],u[6],u[2])}
+if(k=='al')h=shh('Alarms')+(live?`<div class=eq style="margin-top:8px"><div><span class=tag>PT-301</span> <b>Vacuum drift</b><div class=mu>12 mmHg below setpoint · 06:12</div></div><span class=chip style="color:var(--or)">HIGH</span></div><button class=pb data-a=ack>Acknowledge</button>`:`<div class=mu style="padding:30px 0;text-align:center">PLC-01 is not responding. Check the controller link.</div>`);
+if(k=='qa'){if(v==0)h=shh('Batch log')+(live?LOG.map(x=>`<div class=eq><div><b>${x[0]}</b><div class=mu>${sg?'Liquid':'Brown'} sugar · ${x[1]}</div></div><span class="chip ok">${x[2]}</span></div>`).join(''):`<div class=mu style="padding:30px 0;text-align:center">No batches logged. Waiting for plant signal.</div>`);
+if(v==1)h=shh('Trends')+`<div class=lb style="margin-top:14px">Daily throughput (T)</div>${ch('tp1','Waiting for throughput telemetry...','T')}<div class=lb style="margin-top:14px">Powder maker cycle (%)</div>${ch('tp2','Waiting for cycle telemetry...','%')}`;
+if(v==2){h=shh('December 2026')+'<div class=cg>'+[...'SMTWTFS'].map(d=>`<b class=lb>${d}</b>`).join('')+'<i></i><i></i>';for(let d=1;d<=31;d++)h+=`<span class="${d==8?'td':''}">${d}${live&&d<8&&d%2?'<u></u>':''}</span>`;h+='</div>'}}
+openSh(h)}
+function go(i){$$('#vw>.view').forEach((v,j)=>v.className='view'+(j==i?' on':j<i?' l':''));cur=i;requestAnimationFrame(()=>sc())}
+function setTh(t){th=t;try{localStorage.setItem('th',t)}catch(e){}t=='system'?delete R.dataset.theme:R.dataset.theme=t;$$('.ts').forEach(s=>pick(s.children[TH.indexOf(t)]))}
+function setMode(l){live=l;ph.classList.toggle('ns',!l);tick();draw()}
+function tick(){$$('[data-n]').forEach(e=>{const a=N[e.dataset.n];if(a)e.textContent=live?(a[0]+(Math.random()-.5)*a[1]).toFixed(a[2]):(a[3]??'--')});$$('[data-t]').forEach(e=>{e.textContent=live?e.dataset.t:(e.dataset.ns||'No signal');if(e.classList.contains('chip'))e.classList.toggle('ok',live&&/Run/.test(e.dataset.t))});$('#clk').textContent=new Date().toLocaleTimeString([],{hour12:false})}
+const G={};
+function draw(){$$('.ch').forEach(c=>{if(c.dataset.h)return;const k=c.dataset.g;if(!live){c.innerHTML=`<span class=wt>${c.dataset.w}</span>`;return}let a=G[k];if(!a){let v=50;a=G[k]=Array.from({length:32},()=>v=Math.max(18,Math.min(90,v+(Math.random()-.5)*14)))}a.push(Math.max(18,Math.min(90,a.at(-1)+(Math.random()-.5)*12)));a.shift();const p=a.map((y,i)=>`${i*10},${100-y}`).join(' ');c.innerHTML=`<svg viewBox="0 0 310 100" preserveAspectRatio="none"><polygon points="0,100 ${p} 310,100" fill="url(#gr)" opacity=".3"/><polyline points="${p}" fill=none stroke="var(--or)" stroke-width=2 vector-effect=non-scaling-stroke /><line class=cu y1=0 y2=100 /></svg><span class=rd></span>`})}
+const ptr=e=>{const c=e.target.closest&&e.target.closest('.ch'),l=c&&c.querySelector('.cu');if(!l)return;const r=c.getBoundingClientRect(),i=Math.max(0,Math.min(31,Math.round((e.clientX-r.left)/r.width*31)));c.dataset.h=1;l.setAttribute('x1',i*10);l.setAttribute('x2',i*10);l.style.opacity=1;c.querySelector('.rd').textContent=Math.round(G[c.dataset.g][i])+' '+c.dataset.u};
+['pointermove','pointerdown'].forEach(n=>document.addEventListener(n,ptr));document.addEventListener('pointerup',()=>$$('.ch').forEach(c=>delete c.dataset.h));
+function sc(v){v=v||$$('#vw>.view')[cur];if(!v)return;const vr=v.getBoundingClientRect();ph.style.setProperty('--sy',v.scrollTop);
+$$('.r',v).forEach(e=>{const t=e.getBoundingClientRect().top;e.style.setProperty('--p',cl((vr.bottom-t-110)/190).toFixed(3))});
+$$('.eqr',v).forEach(e=>e.classList.toggle('on',e.getBoundingClientRect().top<vr.top+vr.height*.7))}
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=+b.dataset.v;if(b.parentElement.classList.contains('seg'))pick(b);
+const A={tab:()=>go(v),sugar:()=>{sg=v;renderP()},th:()=>setTh(TH[v]),lv:()=>{b.classList.toggle('on');setMode(b.classList.contains('on'))},st:()=>sheet('st',v),ut:()=>sheet('ut',v),qa:()=>sheet('qa',v),alm:()=>sheet('al'),x:()=>$('#sh').classList.remove('on'),
+ack:()=>{$('#sh').classList.remove('on');toast('Alarm PT-301 acknowledged')},mode:()=>{toast('Mode is read-only in this prototype');setTimeout(()=>pick(b.parentElement.children[0]),700)},
+eye:()=>{const p=$('#pwd');p.type=p.type=='password'?'text':'password'},
+in:()=>{const u=$('#un').value.trim();if(!u){const c=$('#lg');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('#un').focus();return}user=u;$('#un2').textContent=u;$('#av').textContent=u[0].toUpperCase();$('#lg').classList.add('out');$('#app').classList.remove('hide');go(0)},
+out:()=>{go(0);pick($('#fk button'));$('#lg').classList.remove('out');$('#app').classList.add('hide')},toast:()=>toast(b.dataset.m)};A[a]&&A[a]()});
+$$('.view').forEach(v=>v.addEventListener('scroll',()=>sc(v),{passive:true}));
+$('#tr').innerHTML=['M-10 150H70V250H190V330H290V240H440','M-10 520H120V430H240V560H440','M440 80H340V170H250V60H150V-10','M-10 760H90V690H210V800H330V720H440','M220 900V820H300V650H380V560'].map((d,i)=>`<path class=tb d="${d}" pathLength=100 /><path class=pk d="${d}" pathLength=100 style="stroke:${i%2?'var(--tq)':'var(--or)'};animation-delay:-${i*1.7}s"/>`).join('');
+try{const s=localStorage.getItem('th');if(s)th=s}catch(e){}setTh(th);renderP();go(0);tick();draw();setInterval(tick,1000);setInterval(draw,2600);
+</script></body></html>
